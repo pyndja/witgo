@@ -1,0 +1,58 @@
+package payload
+
+type Create{{.PascalName}}Payload struct {
+}
+
+type Update{{.PascalName}}Payload struct {
+}
+
+type Read{{.PascalName}}Payload struct {
+    Filter Read{{.PascalName}}FilterPayload ` + "`json:\"filter\"`" + `
+    Pagination
+}
+
+type Read{{.PascalName}}FilterPayload struct {
+}
+
+func (p *Create{{.PascalName}}Payload) Validate() (err error) {
+	if _, err = govalidator.ValidateStruct(p); err != nil {
+		err = errors.Wrapf(httpservice.ErrBadRequest, "bad request: %s", err.Error())
+		return
+	}
+
+	return
+}
+
+func (p *Update{{.PascalName}}Payload) Validate() (err error) {
+	if _, err = govalidator.ValidateStruct(p); err != nil {
+		err = errors.Wrapf(httpservice.ErrBadRequest, "bad request: %s", err.Error())
+		return
+	}
+
+	return
+}
+
+func (p *Read{{.PascalName}}Payload) Validate() (err error) {
+	if _, err = govalidator.ValidateStruct(p); err != nil {
+		err = errors.Wrapf(httpservice.ErrBadRequest, "bad request: %s", err.Error())
+		return
+	}
+
+	return
+}
+
+func (p *Create{{.PascalName}}Payload) ToEntity() any {
+	return
+}
+
+func (p *Update{{.PascalName}}Payload) ToEntity(guid string) any {
+	return
+}
+
+func (p *Read{{.PascalName}}Payload) ToEntity() any {
+	return
+}
+
+func ToEntityDelete{{.PascalName}}(guid string) any{
+    return
+}
